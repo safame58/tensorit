@@ -1,0 +1,27 @@
+'''
+This file contains the classes for the tensorized layers used in the TNN model.
+author: Safa Hamreras
+'''
+
+import torch.nn as nn
+from .tensor_networks import *
+import torch
+
+class mpo_layer(nn.Module):
+    def __init__(self, tensors_count: int, bond_dims: list, in_dim: int, out_dim: int):
+        super().__init__()
+        self.in_dim = in_dim
+        self.out_dim = out_dim
+        self.mpo =  Mpo(tensors_count, bond_dims, in_dim, out_dim).tensors
+        self.weights = nn.ParameterList([nn.Parameter(torch.Tensor(self.mpo[i]), requires_grad=True) for i in range(len(self.mpo))])
+        self.bias = nn.Parameter(torch.zeros(out_dim,), requires_grad=True)
+
+
+    def forward(self, x):
+        x = x.view(x.shape[0],self.mpo[0].shape[1],self.mpo[1].shape[1])
+        #contract input with weight:
+        result_tensor =  torch.tensordot(x, self.weights[0],dims=([1], [1])) 
+        result_final = torch.tensordot(result_tensor, self.weights[1],dims=([1,4], [1,0])) 
+        out = result_final.view(x.shape[0],self.out_dim) + self.bias
+
+        return out
