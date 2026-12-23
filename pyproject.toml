@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensorit"
+version = "0.1.0"
+description = "Pytorch library for tensorizing neural networks"
+readme = "README.md"
+dependencies = ["torch", "torchvision", "numpy", "tntorch", "array_split"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
