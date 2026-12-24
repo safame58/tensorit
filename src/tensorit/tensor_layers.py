@@ -18,10 +18,14 @@ class mpo_layer(nn.Module):
 
 
     def forward(self, x):
-        x = x.view(x.shape[0],self.mpo[0].shape[1],self.mpo[1].shape[1])
+        x = x.view(x.shape[0], *(self.mpo[i].shape[1] for i in range(len(self.mpo))))
         #contract input with weight:
         result_tensor =  torch.tensordot(x, self.weights[0],dims=([1], [1])) 
-        result_final = torch.tensordot(result_tensor, self.weights[1],dims=([1,4], [1,0])) 
-        out = result_final.view(x.shape[0],self.out_dim) + self.bias
+        i = 0
+        while i < len(self.weights)-1:
+            result_tensor = torch.tensordot(result_tensor, self.weights[i+1],dims=([1,-1], [1,0])) 
+            i += 1
+
+        out = result_tensor.view(x.shape[0],self.out_dim) + self.bias
 
         return out
