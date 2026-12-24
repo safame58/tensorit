@@ -1,16 +1,51 @@
-# Project Name
+<p align="center">
+  <img src="tensorit-banner.png" alt="TensorIt: neural network compression with tensor networks" width="100%">
+</p>
+
+# TensorIt
 
 TensorIt is a library for creating tensorized neural networks.
 
 
 ## Current Features
+- Creates an MPO (Matrix Product Operators) network.
+- Creates an MPO layer given a weight matrix.
+- Flexible tensor network architecture through controlling the number of tensors and bond dimensions.
+- Trains a tensorized neural network on mnist and tests it.
+
+## Upcoming features (short-term):
+- Layerwise training of the tensorized neural network.
+- Bond dimension inflating.
+- Tucker layers support for CNNs.
+- Tensorization of pretrained neural networks.
+- knowledge distillation support.
+
+## Upcoming features (Long-term):
+- Tensorization of local activations.
 
 
 ## Installation
 
+```bash
+pip install git+https://github.com/safame58/tensorit.git
+```
+
+## Usage:
+
+To run the examples or change the code, install it from a clone instead:
+
+```bash
+git clone https://github.com/safame58/tensorit.git
+cd tensorit
+python examples/tnn_train_mnist.py
+```
 
 
 ## License
+MIT License
+
+
+
 
 
 
