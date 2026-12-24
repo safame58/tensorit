@@ -7,7 +7,7 @@ name = "tensorit"
 version = "0.1.0"
 description = "Pytorch library for tensorizing neural networks"
 readme = "README.md"
-dependencies = ["torch", "torchvision", "numpy", "tntorch", "array_split"]
+dependencies = ["torch", "torchvision", "numpy", "tntorch", "array_split", "matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

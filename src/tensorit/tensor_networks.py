@@ -23,10 +23,10 @@ class Mpo:
 
 
     def get_mpo(self):
-        return self.mpo
+        return self.tensors
 
     def to_matrix(self):
-        return self.mpo.to_matrix()
+        return self.tensors.to_matrix()
 
     def get_bond_dims(self):
         return self.bond_dims
