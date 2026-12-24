@@ -22,6 +22,7 @@ class Tensor_mlp(nn.Module):
 
         self.batch = nn.BatchNorm1d(10)
         self.relu = nn.ReLU()
+        self.hidden = nn.Sequential()  # layers added by add_mpo_layer
 
         self.fc_out = mpo_layer(tensor_count,bond_d,10,out_dim)
 
@@ -31,6 +32,7 @@ class Tensor_mlp(nn.Module):
         x = self.fc_in(x)
         x = self.batch(x)
         x = self.relu(x)
+        x = self.hidden(x)
         x = self.fc_out(x)
         return x 
 
@@ -44,20 +46,21 @@ class Tensor_mlp(nn.Module):
         return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
-    def add_mpo_layer(model, bond_d, tensor_count):
+    def add_mpo_layer(self, bond_d, tensor_count):
 
         '''
         This function adds a new tensorized MPO layer to the model before the output layer for layer-wise training.
         '''
-        output_layer = list(model.children())[-1]  # get the last layer (output layer)
+        output_layer = list(self.children())[-1]  # get the last layer (output layer)
         hidden_dim = output_layer.in_dim  # get the input dimension of the output layer
 
         new_layer = mpo_layer(tensor_count, bond_d, hidden_dim, hidden_dim)  # create the new layer 
         new_layers = nn.Sequential(new_layer, nn.BatchNorm1d(hidden_dim), nn.ReLU(), output_layer)  # create the new layers
         
-        model.requires_grad_(False)  # freeze the existing layers
+        self.requires_grad_(False)  # freeze the existing layers
         new_layers.requires_grad_(True)  #unfreeze the new layers for training
 
-        model = nn.Sequential(*list(model.children())[:-1], *new_layers)
+        self.hidden.extend(new_layers[:-1])  # add the new layers before the output layer
 
-        return model
+        return self
+

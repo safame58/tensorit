@@ -82,3 +82,29 @@ def full_train(epochs,optimizer,criterion,model,train_loader,val_loader,patience
     return acc_train,acc_val,loss_train,loss_val, training_times
 
 
+
+
+def layerwise_train(epochs,optimizer,criterion,model,train_loader, val_loader, patience, layer_specifications ):
+    '''
+    This function trains newly added layers to a trained model in slice-wise manner and
+    fine-tuning the model after adding each layer.
+    This only a first working version. it will be extended.'''
+
+    for i in range(layer_specifications["layers_count"]): 
+        
+        tnn_model = model.add_mpo_layer(layer_specifications["bond_d"], layer_specifications["tensor_count"]) # add new layer to the model
+        optimizer.add_param_group({"params": tnn_model.hidden[-3:].parameters()}) # train the new layer too
+        #layer wise
+        print("Training the added layer...")
+        performance = full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
+
+        i += 1
+
+    model.requires_grad_(True) #unfreeze all layers for final global finetuning
+
+    performance = full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
+
+
+    return performance
+
+

@@ -31,9 +31,6 @@ class Mpo:
     def get_mpo(self):
         return self.tensors
 
-    def to_matrix(self):
-        return self.tensors.to_matrix()
-
     def get_bond_dims(self):
         return self.bond_dims
 

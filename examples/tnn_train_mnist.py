@@ -9,15 +9,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from tensorit.tensor_models import Tensor_mlp
-from tensorit.train import full_train
+from tensorit.train import full_train, layerwise_train
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
-from torch.nn import functional as F
-import numpy as np
-import time
+
 import matplotlib.pyplot as plt
 
 
@@ -28,7 +26,7 @@ torch.manual_seed(seed)
 # Tensorized neural network hyperparameters:
 bond_d = [20]
 IN_DIM = 28*28 # image dimensions for mnist
-OUT_DIM = 10
+OUT_DIM = 10 # number of classes in mnist
 tensor_count = 2
 
 
@@ -57,7 +55,7 @@ tnn_model = Tensor_mlp(tensor_count,bond_d,IN_DIM,OUT_DIM)
 ### Setting hyperparameters for training ###
 
 learning_rate = 0.01
-epochs = 10
+epochs = 5
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(tnn_model.parameters(), lr=learning_rate)
 patience = 3
@@ -97,4 +95,16 @@ def plot_training_curves(acc_train, acc_val, loss_train, loss_val):
     plt.show()
 
 plot_training_curves(acc_train, acc_val, loss_train, loss_val)
+
+
+# example of layer-wise training (uncomment the following lines to perform layer-wise training):
+print("\nStarting the layer-wise training of the Tensorized neural network model...\n")
+
+layer_specifications = {
+    "layers_count": 2,  # number of layers to be added
+    "bond_d": [20],  # bond dimensions for the added layers
+    "tensor_count": 2  # number of tensors for the added layers
+}   
+
+layerwise_train(epochs,optimizer,criterion,tnn_model,train_loader, val_loader, patience, layer_specifications )
 

@@ -12,11 +12,11 @@ TensorIt is a library for creating tensorized neural networks.
 - Creates an MPO layer given a weight matrix.
 - Flexible tensor network architecture through controlling the number of tensors and bond dimensions.
 - Trains a tensorized neural network on mnist and tests it.
+- Layerwise training of the tensorized neural network.
 
 ## Upcoming features (short and mid term):
 - Add GPU support.
 - Initialize tensors directly for more efficiency when training from scratch.
-- Layerwise training of the tensorized neural network.
 - Bond dimension inflating.
 - Tucker layers support for CNNs.
 - Tensorization of pretrained neural networks.
