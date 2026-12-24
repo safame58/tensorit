@@ -9,7 +9,7 @@ TensorIt is a library for creating tensorized neural networks.
 
 ## Current Features
 - Creates an MPO (Matrix Product Operators) network.
-- Creates an MPO layer given the input and output dimensions..
+- Creates an MPO layer given the input and output dimensions.
 - Flexible tensor network architecture through controlling the number of tensors and bond dimensions.
 - Trains a tensorized neural network on mnist and tests it.
 - Layerwise training of the tensorized neural network.
