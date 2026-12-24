@@ -18,6 +18,7 @@ from torch.utils.data import DataLoader
 from torch.nn import functional as F
 import numpy as np
 import time
+import matplotlib.pyplot as plt
 
 
 
@@ -25,10 +26,10 @@ seed = 42
 torch.manual_seed(seed)
 
 # Tensorized neural network hyperparameters:
-bond_d = [2,5,5,5]
+bond_d = [20]
 IN_DIM = 28*28 # image dimensions for mnist
 OUT_DIM = 10
-tensor_count = 5
+tensor_count = 2
 
 
 ### Data preparation: loading the MNIST dataset and creating data loaders for training and testing ###
@@ -56,12 +57,44 @@ tnn_model = Tensor_mlp(tensor_count,bond_d,IN_DIM,OUT_DIM)
 ### Setting hyperparameters for training ###
 
 learning_rate = 0.01
-epochs = 5
+epochs = 10
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.Adam(tnn_model.parameters(), lr=learning_rate)
-patience = 5
+patience = 3
 
 ### Training the Tensorized neural network ###
 
 print("\nStarting the training of the Tensorized neural network model...\n")
-full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
+acc_train, acc_val, loss_train, loss_val, _ = full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
+
+
+### Plotting the training and validation accuracy and loss curves ###
+
+def plot_training_curves(acc_train, acc_val, loss_train, loss_val):
+    epochs = range(1, len(acc_train) + 1)
+
+    plt.figure(figsize=(12, 5))
+
+    # Plot accuracy
+    plt.subplot(1, 2, 1)
+    plt.plot(epochs, acc_train, label='Training Accuracy')
+    plt.plot(epochs, acc_val, label='Validation Accuracy')
+    plt.title('Training and Validation Accuracy')
+    plt.xlabel('Epochs')
+    plt.ylabel('Accuracy')
+    plt.legend()
+
+    # Plot loss
+    plt.subplot(1, 2, 2)
+    plt.plot(epochs, loss_train, label='Training Loss')
+    plt.plot(epochs, loss_val, label='Validation Loss')
+    plt.title('Training and Validation Loss')
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.legend()
+
+    plt.tight_layout()
+    plt.show()
+
+plot_training_curves(acc_train, acc_val, loss_train, loss_val)
+

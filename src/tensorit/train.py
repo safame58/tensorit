@@ -6,6 +6,7 @@ author: Safa Hamreras
 import time
 import torch
 
+
 def full_train(epochs,optimizer,criterion,model,train_loader,val_loader,patience):
     
     acc_train,acc_val,loss_train,loss_val, training_times = [[] for _ in range(5)]
@@ -41,7 +42,7 @@ def full_train(epochs,optimizer,criterion,model,train_loader,val_loader,patience
         training_times.append(training_time)
         acc_train.append(accuracy)
         loss_train.append(average_loss)
-        
+
         model.eval()
         total_loss_val = 0
         correct_val = 0
@@ -73,8 +74,6 @@ def full_train(epochs,optimizer,criterion,model,train_loader,val_loader,patience
                 print(f"The training is stopped because the maximum value of patience (patience={patience}) was reached.")
                 break
 
-        
-    model_performance = [acc_train,acc_val,loss_train,loss_val]
+    return acc_train,acc_val,loss_train,loss_val, training_times
 
 
-    return model_performance,training_times
