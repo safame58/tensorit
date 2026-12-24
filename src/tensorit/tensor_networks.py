@@ -1,5 +1,6 @@
 '''
-This module contains the implementation of different tensor networks, given a matrix. For now, it only contains the implementation of the matrix product operator (MPO) decomposition. The MPO decomposition is a way to represent a matrix as a product of tensors, which can be useful for various applications in quantum physics and machine learning.
+This module contains the implementation of different tensor networks, given a matrix. 
+For now, it only contains the implementation of the matrix product operator (MPO) decomposition. 
 
 Author: Safa Hamreras
 '''
