@@ -8,6 +8,11 @@ import torch
 
 
 def full_train(epochs,optimizer,criterion,model,train_loader,val_loader,patience):
+
+    '''
+    This function trains the TNN model using the specified optimizer and loss function.
+    It also implements early stopping based on the validation accuracy.
+    '''
     
     acc_train,acc_val,loss_train,loss_val, training_times = [[] for _ in range(5)]
     best_val_acc = 0

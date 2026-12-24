@@ -8,6 +8,12 @@ from .tensor_networks import *
 import torch
 
 class mpo_layer(nn.Module):
+
+    '''
+    This class defines a tensorized layer using the matrix product operator (MPO) decomposition.
+    It takes an input of size in_dim and outputs a tensor of size out_dim.
+    '''
+
     def __init__(self, tensors_count: int, bond_dims: list, in_dim: int, out_dim: int):
         super().__init__()
 
@@ -19,6 +25,11 @@ class mpo_layer(nn.Module):
 
 
     def forward(self, x):
+
+        '''
+        This function defines the forward pass of the tensorized layer. 
+        Contracts the input tensor with the MPO weights and adds a bias term.
+        '''
         x = x.view(x.shape[0], *(self.mpo[i].shape[1] for i in range(len(self.mpo))))
         #contract input with weight:
         result_tensor =  torch.tensordot(x, self.weights[0],dims=([1], [1])) 

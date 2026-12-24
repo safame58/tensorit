@@ -10,6 +10,12 @@ import torch
 import torch.nn as nn
 
 class Mpo:
+
+    '''
+    This class implements the matrix product operator (MPO) decomposition of a given matrix.
+    It takes a matrix and decomposes it into a product of tensors.
+    '''
+    
     def __init__(self, tensors_count: int, bond_dims: list, in_dim: int, out_dim: int):
         if len(bond_dims) != tensors_count - 1:
             raise ValueError("The length of bond_dims must be equal to tensors_count - 1.")
