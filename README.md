@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="tensorit-banner.png" alt="TensorIt: neural network compression with tensor networks" width="100%">
+  <img src="tensorit-banner.gif" alt="TensorIt: neural network compression with tensor networks" width="100%">
 </p>
 
 # TensorIt
