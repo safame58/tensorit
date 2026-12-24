@@ -11,6 +11,8 @@ import torch.nn as nn
 
 class Mpo:
     def __init__(self, tensors_count: int, bond_dims: list, in_dim: int, out_dim: int):
+        if len(bond_dims) != tensors_count - 1:
+            raise ValueError("The length of bond_dims must be equal to tensors_count - 1.")
         self.tensors_count = tensors_count
         self.bond_dims = bond_dims
         self.data = nn.init.xavier_normal_(torch.empty(np.prod(in_dim), np.prod(out_dim)))

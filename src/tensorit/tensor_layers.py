@@ -10,6 +10,7 @@ import torch
 class mpo_layer(nn.Module):
     def __init__(self, tensors_count: int, bond_dims: list, in_dim: int, out_dim: int):
         super().__init__()
+
         self.in_dim = in_dim
         self.out_dim = out_dim
         self.mpo =  Mpo(tensors_count, bond_dims, in_dim, out_dim).tensors
