@@ -97,7 +97,7 @@ def plot_training_curves(acc_train, acc_val, loss_train, loss_val):
 plot_training_curves(acc_train, acc_val, loss_train, loss_val)
 
 
-# example of layer-wise training (uncomment the following lines to perform layer-wise training):
+# example of layer-wise training:
 print("\nStarting the layer-wise training of the Tensorized neural network model...\n")
 
 layer_specifications = {

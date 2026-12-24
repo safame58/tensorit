@@ -95,13 +95,15 @@ def layerwise_train(epochs,optimizer,criterion,model,train_loader, val_loader, p
         tnn_model = model.add_mpo_layer(layer_specifications["bond_d"], layer_specifications["tensor_count"]) # add new layer to the model
         optimizer.add_param_group({"params": tnn_model.hidden[-3:].parameters()}) # train the new layer too
         #layer wise
-        print("Training the added layer...")
+        print(f"Training the added layer {i+1}...")
         performance = full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
 
         i += 1
 
     model.requires_grad_(True) #unfreeze all layers for final global finetuning
 
+    print("\nStarting the final global finetuning of the model...\n")
+    
     performance = full_train(epochs,optimizer,criterion,tnn_model,train_loader,val_loader,patience)
 
 
