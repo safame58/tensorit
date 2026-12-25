@@ -16,12 +16,13 @@ TensorIt is a library for creating tensorized neural networks.
 
 ## Upcoming features (short and mid term):
 - Add GPU support.
-- Initialize tensors directly for more efficiency when training from scratch.
+- Initialize tensors directly for more efficient initialization when training from scratch.
+- Create tensorized/hybrid/linear neural network, based on user's specifications.
 - Bond dimension inflating.
-- Tucker layers support for CNNs.
+- Other tensor networks support: namely, Tucker decomposition for CNNs and MPS.
 - Tensorization of pretrained neural networks.
 - knowledge distillation support.
-- Forward pass acceleration for tensorized neural networks.
+- Forward pass acceleration (eg. opt_einsum) for tensorized neural networks.
 
 ## Upcoming features (Long-term):
 - Tensorization of local activations.
